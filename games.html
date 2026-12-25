@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Games — Plunkiva Studio</title>
+  <meta name="description" content="All games by Plunkiva Studio, an independent studio crafting small, polished games for web and mobile.">
+  <meta property="og:image" content="og-image-1200x630.png">
+  <meta name="theme-color" content="#161A3A">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <script>try{var t=localStorage.getItem("plunkiva-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="games">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero on-ink">
+      <div class="container">
+        <div class="section-head reveal" style="margin-bottom:0">
+          <span class="eyebrow">Games</span>
+          <h1 class="h-xl">Our games</h1>
+          <p class="lead">Every Plunkiva title in one place — released games, projects in development and what's coming next.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="toolbar">
+          <div class="chips" id="filters" role="group" aria-label="Filter games"></div>
+          <label class="search">
+            <span class="sr-only">Search games</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="search" type="search" placeholder="Search games…" autocomplete="off">
+          </label>
+        </div>
+        <div class="games-grid" id="all-games" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="data/studio.js"></script>
+  <script src="data/games.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
