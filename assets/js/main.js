@@ -145,11 +145,11 @@
   function renderHeader() {
     const el = $("#site-header");
     if (!el) return;
-    const one = GAMES.length === 1 ? GAMES[0] : null; // a single game gets its own menu item
     const links = [
-      one ? [`game.html?id=${encodeURIComponent(one.id)}`, one.title, "games"] : ["games.html", "Games", "games"],
+      ["index.html#games", "Games", "games"],
       ["index.html#studio", "Studio", "studio"],
-      ["press.html", "Press", "press"]
+      ["press.html", "Press", "press"],
+      ["index.html#contact", "Contact", "contact"]
     ];
     el.className = "site-header";
     el.innerHTML = `<div class="container header-inner">
@@ -157,7 +157,7 @@
       <nav class="nav" id="nav" aria-label="Main">${links.map(([h, t, k]) => `<a href="${h}"${page === k || (page === "game" && k === "games") ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
       <div class="header-actions">
         <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode">${I.sun}${I.moon}</button>
-        <a class="btn btn-primary btn-sm header-cta" href="mailto:${esc((STUDIO.email || {}).hello || "")}">Contact us</a>
+        <a class="btn btn-primary btn-sm header-cta" href="index.html#games">Our games</a>
         <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">${I.menu}</button>
       </div></div>`;
 
@@ -220,27 +220,37 @@
   }
 
   /* ---------- Pages ---------- */
-  function pageHome() {
-    const more = $("#games");
-    if (more && GAMES.length > 1) {
-      more.hidden = false;
-      $("#featured-games").innerHTML = GAMES.filter((g) => g.featured).slice(0, 6).map(gameCard).join("");
-    }
-    const film = $(".film");
+  /* Trailer window, before/after picture and moving background: used by the home page and the game pages */
+  function wireShow(root = document) {
+    const film = $(".film", root);
     if (film && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { film.autoplay = false; film.pause(); }
-    $$(".compare").forEach((c) => {
+    $$(".compare", root).forEach((c) => {
       const input = $("input", c);
       input.addEventListener("input", () => c.style.setProperty("--x", input.value + "%"));
     });
-    const box = $(".trailer");
-    if (!box) return;
+    const openers = $$("[data-trailer]", root);
+    if (!openers.length) return;
+    const box = document.createElement("dialog");
+    box.className = "trailer";
+    box.setAttribute("aria-label", "Trailer");
+    box.innerHTML = '<button type="button" aria-label="Close">&times;</button><video controls playsinline preload="none"></video>';
+    document.body.append(box);
     const video = $("video", box);
-    $$("[data-trailer]").forEach((b) => b.addEventListener("click", () => {
+    openers.forEach((b) => b.addEventListener("click", () => {
       if (!video.src) video.src = b.dataset.trailer;
       box.showModal(); video.play().catch(() => {});
     }));
     box.addEventListener("close", () => video.pause());
     box.addEventListener("click", (e) => { if (e.target === box || e.target.closest("button")) box.close(); });
+  }
+
+  function pageHome() {
+    // the first game of the list has its own stage in index.html; the others show as cards under it
+    const others = GAMES.slice(1).filter((g) => g.featured), grid = $("#featured-games");
+    if (grid && others.length) { grid.hidden = false; grid.innerHTML = others.map(gameCard).join(""); }
+    const soc = $("#socials");
+    if (soc) soc.innerHTML = socialLinks();
+    wireShow();
   }
 
   function pageGames() {
@@ -306,7 +316,7 @@
 
     const desc = (Array.isArray(game.description) ? game.description : [game.description || ""]).map((p) => `<p>${esc(p)}</p>`).join("");
     const features = (game.features || []).length ? `<h2>Features</h2><ul class="feature-list">${game.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : "";
-    const trailer = game.video ? `<h2 id="trailer">Trailer</h2><div class="video"><video controls playsinline preload="none" poster="${esc(game.poster || game.cover)}" src="${esc(game.video)}"></video></div>` : game.trailer ? `<h2>Trailer</h2><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(game.trailer)}" title="${esc(game.title)} trailer" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>` : "";
+    const trailer = game.film ? "" : game.video ? `<h2 id="trailer">Trailer</h2><div class="video"><video controls playsinline preload="none" poster="${esc(game.poster || game.cover)}" src="${esc(game.video)}"></video></div>` : game.trailer ? `<h2>Trailer</h2><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(game.trailer)}" title="${esc(game.title)} trailer" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>` : "";
     const shots = (game.screenshots || []).length ? `<h2>Screenshots</h2><div class="shots">${game.screenshots.map((s, i) => `<button type="button" data-src="${esc(s)}" aria-label="Open screenshot ${i + 1}"><img src="${esc(s)}" alt="${esc(game.title)} screenshot ${i + 1}" loading="lazy"></button>`).join("")}</div>` : "";
     const play = game.playUrl ? `<section class="section" id="play" style="padding-bottom:0"><div class="container">
         <div class="section-head"><span class="eyebrow">Play now</span><h2 class="h-lg">Play in your browser</h2></div>
@@ -321,8 +331,25 @@
     ].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
     const others = GAMES.filter((g) => g.id !== game.id).slice(0, 3);
 
+    const pic = (p, alt = "") => `<img src="${esc(p)}" alt="${esc(alt)}" loading="lazy">`;
+    const copy = (o, extra = "") => `<div class="play-copy reveal"><h2 class="h-lg">${esc(o.title)}</h2><p class="lead">${esc(o.text)}</p>${extra}</div>`;
+    const C = game.compare, P = game.phones, T = game.places;
+    const show = [
+      C ? `<section class="section"><div class="container play-row">${copy(C, `<p class="hint">${esc(C.hint)}</p>`)}
+        <div class="compare reveal" style="--x:50%">${pic(C.after, C.afterAlt)}${pic(C.before, C.beforeAlt).replace("<img", '<img class="before"')}
+          <span class="handle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div></div></section>` : "",
+      P ? `<section class="section section-alt clip"><div class="container play-row flip"><div class="phones reveal" aria-hidden="true">${P.images.map((p) => pic(p)).join("")}</div>${copy(P)}</div></section>` : "",
+      T ? `<section class="section"><div class="container"><div class="section-head reveal"><h2 class="h-lg">${esc(T.title)}</h2><p class="lead" style="margin:0">${esc(T.text)}</p></div>
+        <div class="towns reveal">${T.items.map(([p, name, alt], i) => `<figure${i ? "" : ' class="big"'}>${pic(p, alt)}<figcaption>${esc(name)}</figcaption></figure>`).join("")}</div></div></section>` : ""
+    ].join("");
+    const hero = game.film ? `<section class="film-hero"><video class="film" autoplay muted loop playsinline preload="auto" poster="${esc(game.filmPoster)}" aria-hidden="true"><source src="${esc(game.film)}" type="video/mp4"></video>
+        <div class="container film-copy"><h1><img class="film-logo" src="${esc(game.logo)}" alt="${esc(game.title)}: ${esc(game.subtitle)}"></h1><p class="lead">${esc(game.tagline)}</p>
+          <div class="hero-actions">${game.video ? `<button class="btn btn-primary" type="button" data-trailer="${esc(game.video)}">${I.play}Watch the trailer</button>` : ""}
+            ${L.googleplay ? `<a class="btn btn-light" href="${esc(L.googleplay)}" target="_blank" rel="noopener">Get it on Google Play</a>` : '<span class="soon-pill">Coming soon to Google Play</span>'}</div></div></section>` : "";
+
     root.innerHTML = `
-      <section class="game-hero"><div class="container game-hero-grid">
+      ${hero || `<section class="game-hero"><div class="container game-hero-grid">
         <div class="reveal">
           <div class="icon">${iconHTML(game)}</div>
           <div class="tags">${statusBadge(game)}${game.genre ? `<span class="badge">${esc(game.genre)}</span>` : ""}</div>
@@ -332,9 +359,9 @@
           <div class="store-buttons">${stores}</div>
         </div>
         <div class="cover reveal reveal-delay-2">${coverHTML(game, { suffix: "-hero" })}</div>
-      </div></section>
-      ${play}
-      <section class="section"><div class="container game-layout">
+      </div></section>`}
+      ${play}${show}
+      <section class="section${show ? " section-alt" : ""}"><div class="container game-layout">
         <div class="prose reveal">${trailer}<h2>About the game</h2>${desc}${features}${shots}</div>
         <aside class="facts reveal reveal-delay-2"><h3>Fact sheet</h3><dl>${facts}</dl>
           <a class="btn btn-ghost btn-sm" style="margin-top:20px;width:100%" href="press.html">Press kit</a>
@@ -345,6 +372,8 @@
         <div class="games-grid">${others.map(gameCard).join("")}</div></div></section>` : ""}
       <div class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot"><button type="button" aria-label="Close">×</button><img alt=""></div>`;
 
+    if (game.film) document.body.classList.add("has-film");
+    wireShow(root);
     const launch = $(".launch", root);
     if (launch) launch.addEventListener("click", () => {
       launch.outerHTML = `<iframe src="${esc(launch.dataset.url)}" title="${esc(game.title)}" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>`;

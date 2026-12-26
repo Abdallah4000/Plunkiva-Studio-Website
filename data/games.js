@@ -11,6 +11,7 @@
    screenshots: list of image paths
    trailer:    YouTube video ID only (the part after v=), or ""
    video:      optional trailer file on this site (used instead of trailer), with its picture in poster
+   film, logo, compare, phones, places: optional big sections of the game page (see Downtown Cats)
    playUrl:    URL of the WebGL build to embed (itch.io / CrazyGames embed, or
                a local folder like "play/mochiplop/index.html"), or ""
    links:      store pages; empty = shown as "coming soon"
@@ -40,6 +41,32 @@ window.GAMES = [
     trailer: "",
     video: "assets/games/downtowncats/trailer.mp4",
     poster: "assets/games/downtowncats/trailer.jpg",
+    logo: "assets/games/downtowncats/logo.webp",
+    film: "assets/games/downtowncats/hero.mp4",
+    filmPoster: "assets/games/downtowncats/hero.jpg",
+    compare: {
+      title: "From an empty room to a full house",
+      text: "Start with one table. Add a fridge, lights and flags, and watch the cats move in. Every level changes how the room looks.",
+      hint: "Drag the picture to upgrade the café.",
+      before: "assets/games/downtowncats/cafe-before.jpg", beforeAlt: "Basha's Café at the start: one counter and one table",
+      after: "assets/games/downtowncats/cafe-after.jpg", afterAlt: "Basha's Café fully upgraded and full of cats"
+    },
+    phones: {
+      title: "A quick game while the coffee brews",
+      text: "Tidy the tray, catch the orders, find the pairs. Win coins, gems and cat boxes for your street.",
+      images: ["assets/games/downtowncats/game-tray.jpg", "assets/games/downtowncats/game-rush.jpg", "assets/games/downtowncats/game-memory.jpg"]
+    },
+    places: {
+      title: "Then take the café on the road",
+      text: "Every town has its own rooms, weather and outfits.",
+      items: [
+        ["assets/games/downtowncats/town-khan.jpg", "Khan el-Khalili", "Cats in fez hats in the shops of Khan el-Khalili"],
+        ["assets/games/downtowncats/town-sinai.jpg", "Snowy Sinai", "Cats keeping warm in snowy rooms"],
+        ["assets/games/downtowncats/town-orman.jpg", "Orman Forest", "Cats in green rooms with wooden walls"],
+        ["assets/games/downtowncats/town-alex.jpg", "Alexandria Beach", "Cafés on the beach next to the sea"],
+        ["assets/games/downtowncats/town-neon.jpg", "Neon City", "Glowing rooms at night"]
+      ]
+    },
     playUrl: "",
     links: { itch: "", crazygames: "", googleplay: "", appstore: "" },
     legal: "downtowncats",

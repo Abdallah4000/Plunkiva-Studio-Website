@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Plunkiva Studio: makers of Downtown Cats</title>
-  <meta name="description" content="Plunkiva Studio is an independent game studio making small, polished mobile games, like Downtown Cats: Café Empire.">
+  <title>Plunkiva Studio: independent game studio</title>
+  <meta name="description" content="Plunkiva Studio is an independent game studio making small, polished games for mobile.">
   <meta property="og:title" content="Plunkiva Studio">
-  <meta property="og:description" content="An independent game studio making small, polished mobile games, like Downtown Cats: Café Empire.">
+  <meta property="og:description" content="An independent game studio making small, polished games for mobile.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://plunkiva-studio.pages.dev/og-image-1200x630.png">
   <!-- Google Search Console: keep this line, it proves the site is ours -->
@@ -28,29 +28,36 @@
   <header id="site-header"></header>
 
   <main id="main">
-    <!-- ============ HERO: a live flight over the towns ============ -->
-    <section class="film-hero">
-      <video class="film" autoplay muted loop playsinline preload="auto" poster="assets/games/downtowncats/hero.jpg" aria-hidden="true">
-        <source src="assets/games/downtowncats/hero.mp4" type="video/mp4">
-      </video>
-      <div class="container film-copy">
-        <h1 class="h-xl">Tiny games.<br><span class="accent">Big feelings.</span></h1>
-        <p class="lead">We're Plunkiva Studio, an independent studio making small, polished games for your phone.</p>
-        <div class="hero-actions">
-          <button class="btn btn-primary" type="button" data-trailer="assets/games/downtowncats/trailer.mp4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Watch the trailer</button>
-          <a class="btn btn-ghost" href="#game">See the game</a>
+    <!-- ============ THE STUDIO ============ -->
+    <section class="on-ink studio-hero">
+      <div class="container studio-hero-grid">
+        <div>
+          <h1 class="h-xl">Tiny games.<br><span class="accent">Big feelings.</span></h1>
+          <p class="lead">Plunkiva Studio is an independent game studio. We make small, polished games for your phone, with worlds you want to come back to.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#games">See our games</a>
+            <a class="btn btn-ghost" href="#studio">About the studio</a>
+          </div>
+        </div>
+        <div class="window">
+          <img class="window-bird" src="assets/img/brand/plunkiva-icon-white.svg" alt="" aria-hidden="true">
+          <video class="film" autoplay muted loop playsinline preload="auto" poster="assets/games/downtowncats/hero.jpg" aria-label="Live scenes from our game Downtown Cats">
+            <source src="assets/games/downtowncats/hero.mp4" type="video/mp4">
+          </video>
         </div>
       </div>
     </section>
 
-    <!-- ============ THE GAME ============ -->
-    <section class="stage-wrap" id="game">
+    <!-- ============ OUR GAMES ============ -->
+    <section class="section" id="games">
       <div class="container">
+        <div class="section-head reveal"><h2 class="h-lg">Our games</h2></div>
         <div class="stage">
           <div class="stage-copy">
             <img class="stage-logo" src="assets/games/downtowncats/logo.webp" alt="Downtown Cats: Café Empire" width="900" height="560">
             <p>Adopt cats, run Basha's café and grow the coziest street downtown.</p>
-            <div class="stage-actions"><span class="soon-pill">Coming soon to Google Play</span><a class="btn btn-light" href="game.html?id=downtowncats">More about the game</a></div>
+            <div class="stage-actions"><a class="btn btn-light" href="game.html?id=downtowncats">See the game</a><button class="btn btn-ghost" type="button" data-trailer="assets/games/downtowncats/trailer.mp4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Watch the trailer</button></div>
+            <p class="stage-note">Coming soon to Google Play</p>
           </div>
           <div class="stage-cast" aria-hidden="true">
             <img class="c-fahim" src="assets/games/downtowncats/fahim.webp" alt="">
@@ -58,86 +65,50 @@
             <img class="c-basha" src="assets/games/downtowncats/basha.webp" alt="">
           </div>
         </div>
+        <div class="games-grid more-games" id="featured-games" hidden></div>
+        <p class="next-game"><img src="assets/img/brand/plunkiva-app-icon-rounded.svg" alt="" width="52" height="52"><span><strong>More games are on the way.</strong> New ones are announced here first.</span></p>
       </div>
     </section>
 
-    <!-- ============ UPGRADE: drag to compare ============ -->
-    <section class="section">
-      <div class="container play-row">
-        <div class="play-copy reveal">
-          <h2 class="h-lg">From an empty room to a full house</h2>
-          <p class="lead">Start with one table. Add a fridge, lights and flags, and watch the cats move in. Every level changes how the room looks.</p>
-          <p class="hint">Drag the picture to upgrade the café.</p>
-        </div>
-        <div class="compare reveal" style="--x:50%">
-          <img src="assets/games/downtowncats/cafe-after.jpg" alt="Basha's Café fully upgraded and full of cats" loading="lazy">
-          <img class="before" src="assets/games/downtowncats/cafe-before.jpg" alt="Basha's Café at the start: one counter and one table" loading="lazy">
-          <span class="handle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          <input type="range" min="0" max="100" value="50" aria-label="Compare the café before and after upgrades">
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ MINI-GAMES ============ -->
-    <section class="section section-alt clip">
-      <div class="container play-row flip">
-        <div class="phones reveal" aria-hidden="true">
-          <img src="assets/games/downtowncats/game-tray.jpg" alt="" loading="lazy">
-          <img src="assets/games/downtowncats/game-rush.jpg" alt="" loading="lazy">
-          <img src="assets/games/downtowncats/game-memory.jpg" alt="" loading="lazy">
-        </div>
-        <div class="play-copy reveal">
-          <h2 class="h-lg">A quick game while the coffee brews</h2>
-          <p class="lead">Tidy the tray, catch the orders, find the pairs. Win coins, gems and cat boxes for your street.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ TOWNS ============ -->
-    <section class="section towns-section">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2 class="h-lg">Then take the café on the road</h2>
-          <p class="lead" style="margin:0">Every town has its own rooms, weather and outfits.</p>
-        </div>
-        <div class="towns reveal">
-          <figure class="big"><img src="assets/games/downtowncats/town-khan.jpg" alt="Cats in fez hats in the shops of Khan el-Khalili" loading="lazy"><figcaption>Khan el-Khalili</figcaption></figure>
-          <figure><img src="assets/games/downtowncats/town-sinai.jpg" alt="Cats keeping warm in snowy rooms" loading="lazy"><figcaption>Snowy Sinai</figcaption></figure>
-          <figure><img src="assets/games/downtowncats/town-orman.jpg" alt="Cats in green rooms with wooden walls" loading="lazy"><figcaption>Orman Forest</figcaption></figure>
-          <figure><img src="assets/games/downtowncats/town-alex.jpg" alt="Cafés on the beach next to the sea" loading="lazy"><figcaption>Alexandria Beach</figcaption></figure>
-          <figure><img src="assets/games/downtowncats/town-neon.jpg" alt="Glowing rooms at night" loading="lazy"><figcaption>Neon City</figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ MORE GAMES: shows by itself once data/games.js has more than one game ============ -->
-    <section class="section section-alt" id="games" hidden>
-      <div class="container">
-        <div class="section-head reveal"><h2 class="h-lg">All our games</h2></div>
-        <div class="games-grid" id="featured-games"></div>
-      </div>
-    </section>
-
-    <!-- ============ STUDIO ============ -->
-    <section class="section on-ink studio" id="studio">
-      <div class="container studio-grid">
+    <!-- ============ ABOUT ============ -->
+    <section class="section section-alt" id="studio">
+      <div class="container about-row">
         <div class="reveal">
           <h2 class="h-lg">Small team.<br>High standards.</h2>
-          <p class="lead">We keep our games small so we can polish every part of them: the touch, the art, the sound, and how smoothly they run on an everyday phone.</p>
-          <a class="mail-link" data-email="hello" data-email-href="hello" href="#">plunkivastudio@gmail.com</a>
-          <p class="mail-note">Questions, press or help with a game: write to us any time.</p>
+          <p class="lead">The best games are often the simplest. We keep ours small so we can polish every part of them: the touch, the art, the sound, and how smoothly they run on an everyday phone.</p>
         </div>
         <ul class="values reveal">
           <li><h3>Feel first</h3><p>If it doesn't feel right under your thumb, it isn't finished.</p></li>
           <li><h3>Easy to start</h3><p>You understand the game in seconds, with no walls of text.</p></li>
-          <li><h3>Kind to your time</h3><p>Play for two minutes or twenty. Your town keeps going without you.</p></li>
+          <li><h3>Kind to your time</h3><p>Play for two minutes or twenty. Both should feel good.</p></li>
         </ul>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head reveal"><h2 class="h-lg">How a game gets made</h2></div>
+        <div class="process reveal">
+          <div class="step"><h3>Prototype</h3><p>One simple idea with rough art. If it isn't fun yet, we move on.</p></div>
+          <div class="step"><h3>Craft</h3><p>Characters, animation, sound and music give the game its heart.</p></div>
+          <div class="step"><h3>Playtest</h3><p>Real players on real phones. We watch, listen and fix.</p></div>
+          <div class="step"><h3>Launch and care</h3><p>We release it, then keep making it better with updates.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section on-ink studio" id="contact">
+      <div class="container contact-band reveal">
+        <h2 class="h-lg">Say hello</h2>
+        <p class="lead">Questions, press, partnerships or help with a game: write to us any time.</p>
+        <a class="mail-link" data-email="hello" data-email-href="hello" href="#">plunkivastudio@gmail.com</a>
+        <div class="socials" id="socials"></div>
       </div>
       <img class="studio-bird" src="assets/img/brand/plunkiva-icon-white.svg" alt="" aria-hidden="true">
     </section>
   </main>
 
-  <dialog class="trailer" aria-label="Trailer"><button type="button" aria-label="Close">&times;</button><video controls playsinline preload="none"></video></dialog>
 
   <footer id="site-footer"></footer>
 
