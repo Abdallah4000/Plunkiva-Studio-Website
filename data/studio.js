@@ -7,7 +7,7 @@ window.STUDIO = {
   shortName: "Plunkiva",
   tagline: "Tiny games. Big feelings.",
   intro:
-    "An independent game studio crafting small, polished games for web and mobile — quick to pick up, hard to put down.",
+    "An independent studio making small, polished games for your phone.",
   founded: 2026,
   location: "", // e.g. "Cairo, Egypt" — leave empty to hide
 
@@ -29,5 +29,5 @@ window.STUDIO = {
   ],
 
   // Where the games are published (shown as a strip on the home page)
-  platforms: ["Web browser", "itch.io", "CrazyGames", "Google Play"]
+  platforms: ["Google Play"]
 };

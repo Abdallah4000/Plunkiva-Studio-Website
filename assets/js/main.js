@@ -145,12 +145,11 @@
   function renderHeader() {
     const el = $("#site-header");
     if (!el) return;
+    const one = GAMES.length === 1 ? GAMES[0] : null; // a single game gets its own menu item
     const links = [
-      ["games.html", "Games", "games"],
+      one ? [`game.html?id=${encodeURIComponent(one.id)}`, one.title, "games"] : ["games.html", "Games", "games"],
       ["index.html#studio", "Studio", "studio"],
-      ["index.html#process", "Approach", "process"],
-      ["press.html", "Press", "press"],
-      ["index.html#contact", "Contact", "contact"]
+      ["press.html", "Press", "press"]
     ];
     el.className = "site-header";
     el.innerHTML = `<div class="container header-inner">
@@ -158,7 +157,7 @@
       <nav class="nav" id="nav" aria-label="Main">${links.map(([h, t, k]) => `<a href="${h}"${page === k || (page === "game" && k === "games") ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
       <div class="header-actions">
         <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode">${I.sun}${I.moon}</button>
-        <a class="btn btn-primary btn-sm header-cta" href="games.html">Our games</a>
+        <a class="btn btn-primary btn-sm header-cta" href="mailto:${esc((STUDIO.email || {}).hello || "")}">Contact us</a>
         <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">${I.menu}</button>
       </div></div>`;
 
@@ -195,18 +194,17 @@
       <div class="footer-grid">
         <div class="footer-brand"><a class="logo" href="index.html" aria-label="${esc(STUDIO.name)} home">${LOGO_ON_INK}</a>
           <p>${esc(STUDIO.intro || "")}</p></div>
-        <div><h4>Games</h4><ul>${gameLinks}<li><a href="games.html">All games</a></li></ul></div>
+        <div><h4>Games</h4><ul>${gameLinks}${GAMES.length > 1 ? '<li><a href="games.html">All games</a></li>' : ""}</ul></div>
         <div><h4>Studio</h4><ul>
           <li><a href="index.html#studio">About</a></li>
-          <li><a href="index.html#process">Approach</a></li>
           <li><a href="press.html">Press kit</a></li>
-          <li><a href="index.html#contact">Contact</a></li></ul></div>
+          <li><a href="legal/">Game policies</a></li></ul></div>
         <div><h4>Connect</h4><ul>
           ${mail.hello ? `<li><a href="mailto:${esc(mail.hello)}">${esc(mail.hello)}</a></li>` : ""}
           ${socials}</ul></div>
       </div>
       <div class="footer-bottom"><span>© ${since} ${esc(STUDIO.name)}. All rights reserved.</span>
-        <span><a href="legal/">Game policies</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy policy</a></span></div>
+        <span><a href="privacy.html">Privacy policy</a></span></div>
     </div>`;
   }
 
@@ -222,60 +220,27 @@
   }
 
   /* ---------- Pages ---------- */
-  function countUp(el, target) {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = target; return; }
-    const start = performance.now(), dur = 1200;
-    const tick = (t) => {
-      const p = Math.min(1, (t - start) / dur);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }
-
   function pageHome() {
-    const featured = GAMES.filter((g) => g.featured);
-    const list = (featured.length ? featured : GAMES).slice(0, 5);
-    const grid = $("#featured-games");
-    if (grid) grid.innerHTML = list.map(gameCard).join("") + placeholderCard(list.length);
-
-    const released = GAMES.filter((g) => g.status === "released").length;
-    const inDev = GAMES.filter((g) => g.status !== "released").length;
-    const statValues = { games: GAMES.length, released, indev: inDev, platforms: (STUDIO.platforms || []).length };
-    $$("[data-plural]").forEach((el) => {
-      el.textContent = statValues[el.dataset.plural] === 1 ? el.dataset.one : el.dataset.many;
+    const more = $("#games");
+    if (more && GAMES.length > 1) {
+      more.hidden = false;
+      $("#featured-games").innerHTML = GAMES.filter((g) => g.featured).slice(0, 6).map(gameCard).join("");
+    }
+    const film = $(".film");
+    if (film && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { film.autoplay = false; film.pause(); }
+    $$(".compare").forEach((c) => {
+      const input = $("input", c);
+      input.addEventListener("input", () => c.style.setProperty("--x", input.value + "%"));
     });
-    $$("[data-stat]").forEach((el) => {
-      const v = statValues[el.dataset.stat];
-      if (v != null) {
-        const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { countUp(el, v); io.disconnect(); } });
-        io.observe(el);
-      }
-    });
-
-    const plat = $("#platforms");
-    if (plat) {
-      const icon = (p) => /play|android|ios|app/i.test(p) ? I.phone : /web|browser/i.test(p) ? I.globe : I.controller;
-      plat.innerHTML = (STUDIO.platforms || []).map((p) => `<span class="platform">${icon(p)}${esc(p)}</span>`).join("");
-    }
-
-    const soc = $("#socials");
-    if (soc) {
-      const links = socialLinks();
-      soc.innerHTML = links || (STUDIO.email && STUDIO.email.hello ? `<a class="btn btn-primary" href="mailto:${esc(STUDIO.email.hello)}">${I.mail}Get in touch</a>` : "");
-    }
-
-    const contact = $("#contact-cards");
-    if (contact) {
-      const m = STUDIO.email || {};
-      const cards = [
-        ["hello", "Business & partnerships", "Publishing, platform partnerships and licensing enquiries."],
-        ["press", "Press & creators", "Review keys, assets and interview requests."],
-        ["support", "Player support", "Bug reports, feedback and help with our games."]
-      ].filter(([k]) => m[k]);
-      contact.innerHTML = cards.map(([k, t, d], i) => `<a class="contact-card reveal reveal-delay-${i + 1}" href="mailto:${esc(m[k])}">
-        <h3>${t}</h3><p>${d}</p><span class="mail">${esc(m[k])}</span></a>`).join("");
-    }
+    const box = $(".trailer");
+    if (!box) return;
+    const video = $("video", box);
+    $$("[data-trailer]").forEach((b) => b.addEventListener("click", () => {
+      if (!video.src) video.src = b.dataset.trailer;
+      box.showModal(); video.play().catch(() => {});
+    }));
+    box.addEventListener("close", () => video.pause());
+    box.addEventListener("click", (e) => { if (e.target === box || e.target.closest("button")) box.close(); });
   }
 
   function pageGames() {
@@ -341,7 +306,7 @@
 
     const desc = (Array.isArray(game.description) ? game.description : [game.description || ""]).map((p) => `<p>${esc(p)}</p>`).join("");
     const features = (game.features || []).length ? `<h2>Features</h2><ul class="feature-list">${game.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : "";
-    const trailer = game.trailer ? `<h2>Trailer</h2><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(game.trailer)}" title="${esc(game.title)} trailer" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>` : "";
+    const trailer = game.video ? `<h2 id="trailer">Trailer</h2><div class="video"><video controls playsinline preload="none" poster="${esc(game.poster || game.cover)}" src="${esc(game.video)}"></video></div>` : game.trailer ? `<h2>Trailer</h2><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(game.trailer)}" title="${esc(game.title)} trailer" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>` : "";
     const shots = (game.screenshots || []).length ? `<h2>Screenshots</h2><div class="shots">${game.screenshots.map((s, i) => `<button type="button" data-src="${esc(s)}" aria-label="Open screenshot ${i + 1}"><img src="${esc(s)}" alt="${esc(game.title)} screenshot ${i + 1}" loading="lazy"></button>`).join("")}</div>` : "";
     const play = game.playUrl ? `<section class="section" id="play" style="padding-bottom:0"><div class="container">
         <div class="section-head"><span class="eyebrow">Play now</span><h2 class="h-lg">Play in your browser</h2></div>
@@ -370,7 +335,7 @@
       </div></section>
       ${play}
       <section class="section"><div class="container game-layout">
-        <div class="prose reveal"><h2>About the game</h2>${desc}${features}${trailer}${shots}</div>
+        <div class="prose reveal">${trailer}<h2>About the game</h2>${desc}${features}${shots}</div>
         <aside class="facts reveal reveal-delay-2"><h3>Fact sheet</h3><dl>${facts}</dl>
           <a class="btn btn-ghost btn-sm" style="margin-top:20px;width:100%" href="press.html">Press kit</a>
           ${game.legal ? `<p style="margin:16px 0 0;font-size:.9rem"><a href="${esc(game.legal)}/privacy-policy/">Privacy Policy</a> · <a href="${esc(game.legal)}/terms-of-service/">Terms of Service</a></p>` : ""}</aside>

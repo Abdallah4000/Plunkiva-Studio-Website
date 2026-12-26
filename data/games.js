@@ -10,6 +10,7 @@
    icon:       optional square image (512x512), shown on the game page
    screenshots: list of image paths
    trailer:    YouTube video ID only (the part after v=), or ""
+   video:      optional trailer file on this site (used instead of trailer), with its picture in poster
    playUrl:    URL of the WebGL build to embed (itch.io / CrazyGames embed, or
                a local folder like "play/mochiplop/index.html"), or ""
    links:      store pages; empty = shown as "coming soon"
@@ -17,6 +18,35 @@
    featured:   true = shown on the home page
    ========================================================================== */
 window.GAMES = [
+  {
+    id: "downtowncats",
+    number: 1,
+    title: "Downtown Cats",
+    subtitle: "Café Empire",
+    tagline: "Adopt cats, run Basha's café and grow the coziest street downtown!",
+    description: [
+      "Pick a box and meet your new cat, then open the Nap Corner, Basha's Café, The Chalkboard and many more. Each place keeps your cats happy and earns coins.",
+      "Upgrade and decorate every room, hire managers to run them for you, and travel from downtown to Khan el-Khalili, Orman Forest, Snowy Sinai and Neon City."
+    ],
+    genre: "Idle · Tycoon",
+    status: "coming-soon",
+    releaseDate: "",
+    platforms: ["Android"],
+    colors: ["#ff7a45", "#7c5cff"],
+    features: ["Build and upgrade your own cat café", "Adopt cute cats and give them a home", "Earn coins while you relax", "Play day and night", "Fun mini-games", "New towns to travel to"],
+    cover: "assets/games/downtowncats/cover.jpg",
+    icon: "assets/games/downtowncats/icon.jpg",
+    screenshots: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `assets/games/downtowncats/${n}.jpg`),
+    trailer: "",
+    video: "assets/games/downtowncats/trailer.mp4",
+    poster: "assets/games/downtowncats/trailer.jpg",
+    playUrl: "",
+    links: { itch: "", crazygames: "", googleplay: "", appstore: "" },
+    legal: "downtowncats",
+    featured: true
+  }
+
+  /* Tiny Rex waits here: take it out of this comment (with a comma after the game above it) to show it again.
   {
     id: "tinyrex",
     number: 1,
@@ -41,32 +71,8 @@ window.GAMES = [
     links: { itch: "", crazygames: "", googleplay: "", appstore: "" },
     legal: "tinyrex",
     featured: true
-  },
-  {
-    id: "downtowncats",
-    number: 2,
-    title: "Downtown Cats",
-    subtitle: "Café Empire",
-    tagline: "Adopt cats, run Basha's café and grow the coziest street downtown!",
-    description: [
-      "Pick a box and meet your new cat, then open the Nap Corner, Basha's Café, The Chalkboard and many more. Each place keeps your cats happy and earns coins.",
-      "Upgrade and decorate every room, hire managers to run them for you, and travel from downtown to Khan el-Khalili, Orman Forest, Snowy Sinai and Neon City."
-    ],
-    genre: "Idle · Tycoon",
-    status: "coming-soon",
-    releaseDate: "",
-    platforms: ["Android"],
-    colors: ["#ff7a45", "#7c5cff"],
-    features: ["Build and upgrade your own cat café", "Adopt cute cats and give them a home", "Earn coins while you relax", "Play day and night", "Fun mini-games", "New towns to travel to"],
-    cover: "assets/games/downtowncats/cover.jpg",
-    icon: "assets/games/downtowncats/icon.jpg",
-    screenshots: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `assets/games/downtowncats/${n}.jpg`),
-    trailer: "",
-    playUrl: "",
-    links: { itch: "", crazygames: "", googleplay: "", appstore: "" },
-    legal: "downtowncats",
-    featured: true
   }
+  */
 
   /* Games are added here one by one when they're announced.
      Mochiplop is kept below as a ready-to-use entry — remove the comment markers to publish it.
